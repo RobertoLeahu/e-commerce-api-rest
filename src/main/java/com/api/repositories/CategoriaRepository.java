@@ -1,11 +1,10 @@
 package com.api.repositories;
 
 import com.api.domain.models.Categoria;
-import org.springframework.data.repository.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
-public interface CategoriaRepository extends Repository<Categoria, Long> {
-    List<Categoria>findAll();
-    Categoria findById(Long id);
+@Repository
+public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
+    boolean existsByNombre(String nombre);
 }

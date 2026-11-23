@@ -4,8 +4,6 @@ import com.api.dto.request.ProductoRequestDTO;
 import com.api.dto.response.ProductoResponseDTO;
 import com.api.services.ProductoService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +14,11 @@ import java.util.List;
 @RequestMapping("/api/productos")
 public class ProductoController {
 
-    @Autowired
-    private ProductoService productoService;
+    private final ProductoService productoService;
+
+    public ProductoController(ProductoService productoService) {
+        this.productoService = productoService;
+    }
 
     @PostMapping
     public ResponseEntity<ProductoResponseDTO> guardarProducto(@Valid @RequestBody ProductoRequestDTO productoRequestDTO) {
@@ -35,6 +36,14 @@ public class ProductoController {
     public ResponseEntity<ProductoResponseDTO> obtenerProductoPorId(@PathVariable Long id) {
         ProductoResponseDTO producto = productoService.obtenerProductoPorId(id);
         return ResponseEntity.ok(producto);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ProductoResponseDTO> actualizarProducto(
+            @PathVariable Long id,
+            @Valid @RequestBody ProductoRequestDTO productoRequestDTO) {
+        ProductoResponseDTO productoActualizado = productoService.actualizarProducto(id, productoRequestDTO);
+        return ResponseEntity.ok(productoActualizado);
     }
 
     @DeleteMapping("/{id}")

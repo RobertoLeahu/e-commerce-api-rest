@@ -31,6 +31,7 @@ public class PerfilMapper {
         }
 
         return new PerfilResponseDTO(
+                perfil.getId(),
                 perfil.getNombre(),
                 perfil.getApellido(),
                 perfil.getTelefono(),

@@ -215,9 +215,10 @@ Todas las rutas salvo `/api/v1/auth/**` requieren JWT.
 | `POST` | `/` | 201 `ProductoResponseDTO` | Crea el producto en la categoría indicada |
 | `GET` | `/` | 200 lista | |
 | `GET` | `/{id}` | 200 `ProductoResponseDTO` | |
+| `PUT` | `/{id}` | 200 `ProductoResponseDTO` | Actualiza un producto existente |
 | `DELETE` | `/{id}` | 200 texto | |
 
-Cuerpo de alta:
+Cuerpo de alta y modificación:
 
 ```json
 {
@@ -234,12 +235,22 @@ La respuesta incluye `id`, `nombre`, `descripcion`, `precio`, `stock`, `imagenUr
 
 ### Categorías — `/api/categorias`
 
-Solo lectura. No hay alta ni borrado por API.
+| Método | Ruta | Éxito | Notas |
+|---|---|---|---|
+| `POST` | `/` | 201 `CategoriaResponseDTO` | Crea una nueva categoría |
+| `GET` | `/` | 200 lista de `CategoriaResponseDTO` (`id`, `nombre`, `descripcion`) | |
+| `GET` | `/{id}` | 200 `CategoriaResponseDTO` | |
+| `PUT` | `/{id}` | 200 `CategoriaResponseDTO` | Actualiza nombre y/o descripción |
+| `DELETE` | `/{id}` | 200 texto | Borra si no tiene productos asociados |
 
-| Método | Ruta | Éxito |
-|---|---|---|
-| `GET` | `/` | 200 lista de `CategoriaResponseDTO` (`id`, `nombre`, `descripcion`) |
-| `GET` | `/{id}` | 200 `CategoriaResponseDTO` |
+Cuerpo de alta y modificación:
+
+```json
+{
+  "nombre": "Periféricos",
+  "descripcion": "Dispositivos de entrada y salida"
+}
+```
 
 ### Usuarios — `/api/usuarios`
 
@@ -274,13 +285,19 @@ Cuerpo de alta y actualización:
 }
 ```
 
-La respuesta repite `nombre`, `apellido`, `telefono` e `idUsuario`.
+La respuesta incluye `id`, `nombre`, `apellido`, `telefono` e `idUsuario`.
 
 ### Direcciones — `/api/direcciones`
 
-| Método | Ruta | Éxito |
-|---|---|---|
-| `POST` | `/{idUsuario}` | 201 `DireccionResponseDTO` |
+| Método | Ruta | Éxito | Notas |
+|---|---|---|---|
+| `POST` | `/{idUsuario}` | 201 `DireccionResponseDTO` | Crea dirección para el usuario indicado |
+| `GET` | `/usuario/{idUsuario}` | 200 lista `DireccionResponseDTO` | Lista todas las direcciones del usuario |
+| `GET` | `/{id}` | 200 `DireccionResponseDTO` | Obtiene una dirección por su id |
+| `PUT` | `/{id}` | 200 `DireccionResponseDTO` | Actualiza los datos de una dirección |
+| `DELETE` | `/{id}` | 200 texto | Elimina una dirección por su id |
+
+Cuerpo de alta y actualización:
 
 ```json
 {
@@ -293,7 +310,7 @@ La respuesta repite `nombre`, `apellido`, `telefono` e `idUsuario`.
 }
 ```
 
-La respuesta añade `idUsuario`. No hay listado, detalle ni borrado de direcciones.
+La respuesta incluye `id`, `titulo`, `calle`, `ciudad`, `provincia`, `codigoPostal`, `pais` e `idUsuario`.
 
 ## Validaciones
 

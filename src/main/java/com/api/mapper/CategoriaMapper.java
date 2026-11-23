@@ -1,6 +1,7 @@
 package com.api.mapper;
 
 import com.api.domain.models.Categoria;
+import com.api.dto.request.CategoriaRequestDTO;
 import com.api.dto.response.CategoriaResponseDTO;
 import org.springframework.stereotype.Component;
 
@@ -17,5 +18,16 @@ public class CategoriaMapper {
                 categoria.getNombre(),
                 categoria.getDescripcion()
         );
+    }
+
+    public Categoria toEntity(CategoriaRequestDTO dto) {
+        if (dto == null) {
+            return null;
+        }
+
+        Categoria categoria = new Categoria();
+        categoria.setNombre(dto.nombre());
+        categoria.setDescripcion(dto.descripcion());
+        return categoria;
     }
 }

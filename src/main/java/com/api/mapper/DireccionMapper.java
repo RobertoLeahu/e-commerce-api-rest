@@ -34,6 +34,7 @@ public class DireccionMapper {
         }
 
         return new DireccionResponseDTO(
+                direccion.getId(),
                 direccion.getTitulo(),
                 direccion.getCalle(),
                 direccion.getCiudad(),

@@ -2,7 +2,7 @@ package com.api.controllers;
 
 import com.api.dto.request.PerfilRequestDTO;
 import com.api.dto.response.PerfilResponseDTO;
-import com.api.services.impl.PerfilServiceImpl;
+import com.api.services.PerfilService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,9 +14,9 @@ import java.util.List;
 @RequestMapping("/api/perfiles")
 public class PerfilController {
 
-    final private PerfilServiceImpl perfilService;
+    private final PerfilService perfilService;
 
-    public PerfilController(PerfilServiceImpl perfilService) {
+    public PerfilController(PerfilService perfilService) {
         this.perfilService = perfilService;
     }
 
@@ -36,7 +36,9 @@ public class PerfilController {
     }
 
     @PutMapping("/{idUsuario}")
-    public ResponseEntity<PerfilResponseDTO> actualizarPerfil(@PathVariable Long idUsuario, @Valid @RequestBody PerfilRequestDTO perfilRequestDTO) {
+    public ResponseEntity<PerfilResponseDTO> actualizarPerfil(
+            @PathVariable Long idUsuario,
+            @Valid @RequestBody PerfilRequestDTO perfilRequestDTO) {
         return ResponseEntity.ok(perfilService.actualizarPerfil(idUsuario, perfilRequestDTO));
     }
 }

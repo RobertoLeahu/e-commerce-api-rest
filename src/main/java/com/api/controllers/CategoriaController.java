@@ -1,12 +1,12 @@
 package com.api.controllers;
 
+import com.api.dto.request.CategoriaRequestDTO;
 import com.api.dto.response.CategoriaResponseDTO;
 import com.api.services.CategoriaService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/api/categorias")
 public class CategoriaController {
 
-    final private CategoriaService categoriaService;
+    private final CategoriaService categoriaService;
 
     public CategoriaController(CategoriaService categoriaService) {
         this.categoriaService = categoriaService;
@@ -30,5 +30,25 @@ public class CategoriaController {
     public ResponseEntity<CategoriaResponseDTO> obtenerCategoriaPorId(@PathVariable Long id) {
         CategoriaResponseDTO categoria = categoriaService.obtenerCategoriaPorId(id);
         return ResponseEntity.ok(categoria);
+    }
+
+    @PostMapping
+    public ResponseEntity<CategoriaResponseDTO> crearCategoria(@Valid @RequestBody CategoriaRequestDTO categoriaRequestDTO) {
+        CategoriaResponseDTO categoriaCreada = categoriaService.crearCategoria(categoriaRequestDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(categoriaCreada);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CategoriaResponseDTO> actualizarCategoria(
+            @PathVariable Long id,
+            @Valid @RequestBody CategoriaRequestDTO categoriaRequestDTO) {
+        CategoriaResponseDTO categoriaActualizada = categoriaService.actualizarCategoria(id, categoriaRequestDTO);
+        return ResponseEntity.ok(categoriaActualizada);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> borrarCategoria(@PathVariable Long id) {
+        String resultado = categoriaService.borrarCategoria(id);
+        return ResponseEntity.ok(resultado);
     }
 }
