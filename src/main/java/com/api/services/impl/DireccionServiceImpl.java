@@ -9,6 +9,7 @@ import com.api.exceptions.UserNotFoundException;
 import com.api.mapper.DireccionMapper;
 import com.api.repositories.DireccionRepository;
 import com.api.repositories.UsuarioRepository;
+import com.api.security.service.AuthorizationService;
 import com.api.services.DireccionService;
 import org.springframework.stereotype.Service;
 
@@ -21,15 +22,22 @@ public class DireccionServiceImpl implements DireccionService {
     private final DireccionRepository direccionRepository;
     private final DireccionMapper direccionMapper;
     private final UsuarioRepository usuarioRepository;
+    private final AuthorizationService authorizationService;
 
-    public DireccionServiceImpl(DireccionRepository direccionRepository, DireccionMapper direccionMapper, UsuarioRepository usuarioRepository) {
+    public DireccionServiceImpl(DireccionRepository direccionRepository,
+                                DireccionMapper direccionMapper,
+                                UsuarioRepository usuarioRepository,
+                                AuthorizationService authorizationService) {
         this.direccionRepository = direccionRepository;
         this.direccionMapper = direccionMapper;
         this.usuarioRepository = usuarioRepository;
+        this.authorizationService = authorizationService;
     }
 
     @Override
     public DireccionResponseDTO crearDireccion(Long idUsuario, DireccionRequestDTO direccionRequestDTO) {
+        authorizationService.verificarPropietarioOAdmin(idUsuario);
+
         Usuario usuario = usuarioRepository.findById(idUsuario)
                 .orElseThrow(() -> new UserNotFoundException(idUsuario));
 
@@ -41,6 +49,8 @@ public class DireccionServiceImpl implements DireccionService {
 
     @Override
     public List<DireccionResponseDTO> obtenerDireccionesPorUsuario(Long idUsuario) {
+        authorizationService.verificarPropietarioOAdmin(idUsuario);
+
         if (!usuarioRepository.existsById(idUsuario)) {
             throw new UserNotFoundException(idUsuario);
         }
@@ -56,6 +66,8 @@ public class DireccionServiceImpl implements DireccionService {
         Direccion direccion = direccionRepository.findById(id)
                 .orElseThrow(() -> new AddressNotFoundException(id));
 
+        authorizationService.verificarPropietarioOAdmin(direccion.getUsuario().getId());
+
         return direccionMapper.toResponse(direccion);
     }
 
@@ -63,6 +75,8 @@ public class DireccionServiceImpl implements DireccionService {
     public DireccionResponseDTO actualizarDireccion(Long id, DireccionRequestDTO direccionRequestDTO) {
         Direccion direccionExistente = direccionRepository.findById(id)
                 .orElseThrow(() -> new AddressNotFoundException(id));
+
+        authorizationService.verificarPropietarioOAdmin(direccionExistente.getUsuario().getId());
 
         direccionExistente.setTitulo(direccionRequestDTO.titulo());
         direccionExistente.setCalle(direccionRequestDTO.calle());
@@ -77,9 +91,10 @@ public class DireccionServiceImpl implements DireccionService {
 
     @Override
     public String borrarDireccion(Long id) {
-        if (!direccionRepository.existsById(id)) {
-            throw new AddressNotFoundException(id);
-        }
+        Direccion direccion = direccionRepository.findById(id)
+                .orElseThrow(() -> new AddressNotFoundException(id));
+
+        authorizationService.verificarPropietarioOAdmin(direccion.getUsuario().getId());
 
         direccionRepository.deleteById(id);
         return "Dirección con id " + id + " borrada correctamente";

@@ -94,23 +94,22 @@ Hay un bloque comentado para H2 en memoria y la consola en `/h2-console`. El per
 
 ## Seguridad
 
-La sesión es stateless y CSRF está desactivado. [SecurityConfig](src/main/java/com/api/security/config/SecurityConfig.java) deja públicos estos caminos:
+La sesión es stateless y CSRF está desactivado. [SecurityConfig](src/main/java/com/api/security/config/SecurityConfig.java) implementa control de acceso basado en roles (RBAC) y deja públicos estos caminos:
 
 - `/api/v1/auth/**`
+- `GET /api/productos/**` (catálogo público de productos)
+- `GET /api/categorias/**` (catálogo público de categorías)
 - `/v3/api-docs/**`, `/swagger-ui/**`, `/swagger-ui.html`
 - `/error`
 
-Cualquier otra ruta exige una cabecera:
+### Control de Acceso por Roles (RBAC) y Protección Anti-IDOR:
 
-```http
-Authorization: Bearer <access-token>
-```
+- **Rol `ADMIN`:** Acceso total para crear, editar o eliminar productos y categorías (`POST`, `PUT`, `DELETE`), gestionar usuarios (`/api/usuarios/**`) y consultar el listado global de perfiles (`GET /api/perfiles`).
+- **Rol `CLIENTE`:** Puede consultar libremente el catálogo público, y gestionar únicamente su propio perfil y sus propias direcciones.
+- **Protección Anti-IDOR:** A través de `AuthorizationService`, las operaciones sobre perfiles y direcciones validan en tiempo real que el usuario autenticado sea el dueño legítimo de los datos o un administrador. Si un cliente intenta ver o manipular datos de otro usuario, el sistema responde **403 Forbidden**.
+- **Respuestas 401 y 403 estandarizadas:** Mediante `AuthenticationEntryPoint` y `AccessDeniedHandler`, los accesos sin autenticar o sin permisos suficientes devuelven un JSON estructurado con `ErrorResponse`.
 
-El filtro JWT lee esa cabecera, valida el token y carga el usuario por email. La cuenta tiene que estar activada (`isEnable = true`); si no, Spring Security la trata como deshabilitada.
-
-Los roles se persisten y viajan en el claim `roles` del access token (`ROLE_CLIENTE` o `ROLE_ADMIN`). La cadena de seguridad no distingue roles: un cliente autenticado puede llamar los mismos endpoints que un administrador.
-
-Las contraseñas del registro público se guardan con BCrypt.
+El filtro JWT lee la cabecera `Authorization: Bearer <token>`, valida la firma y carga el usuario. Las contraseñas del registro público se guardan con BCrypt.
 
 ## Autenticación
 

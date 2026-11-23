@@ -10,6 +10,7 @@ import com.api.exceptions.UserNotFoundException;
 import com.api.mapper.PerfilMapper;
 import com.api.repositories.PerfilRepository;
 import com.api.repositories.UsuarioRepository;
+import com.api.security.service.AuthorizationService;
 import com.api.services.PerfilService;
 import org.springframework.stereotype.Service;
 
@@ -19,18 +20,24 @@ import java.util.stream.Collectors;
 @Service
 public class PerfilServiceImpl implements PerfilService {
 
-    final private PerfilRepository perfilRepository;
-    final private UsuarioRepository usuarioRepository;
-    final private PerfilMapper perfilMapper;
+    private final PerfilRepository perfilRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final PerfilMapper perfilMapper;
+    private final AuthorizationService authorizationService;
 
-    public PerfilServiceImpl(PerfilRepository perfilRepository, UsuarioRepository usuarioRepository, PerfilMapper perfilMapper) {
+    public PerfilServiceImpl(PerfilRepository perfilRepository,
+                             UsuarioRepository usuarioRepository,
+                             PerfilMapper perfilMapper,
+                             AuthorizationService authorizationService) {
         this.perfilRepository = perfilRepository;
         this.usuarioRepository = usuarioRepository;
         this.perfilMapper = perfilMapper;
+        this.authorizationService = authorizationService;
     }
 
     @Override
     public PerfilResponseDTO crearPerfil(PerfilRequestDTO perfilRequestDTO) {
+        authorizationService.verificarPropietarioOAdmin(perfilRequestDTO.idUsuario());
 
         Usuario usuario = usuarioRepository.findById(perfilRequestDTO.idUsuario())
                 .orElseThrow(() -> new UserNotFoundException(perfilRequestDTO.idUsuario()));
@@ -56,6 +63,8 @@ public class PerfilServiceImpl implements PerfilService {
 
     @Override
     public PerfilResponseDTO obtenerPerfilPorIdDeUsuario(Long idUsuario) {
+        authorizationService.verificarPropietarioOAdmin(idUsuario);
+
         Usuario usuario = usuarioRepository.findById(idUsuario)
                 .orElseThrow(() -> new UserNotFoundException(idUsuario));
 
@@ -70,6 +79,7 @@ public class PerfilServiceImpl implements PerfilService {
 
     @Override
     public PerfilResponseDTO actualizarPerfil(Long idUsuario, PerfilRequestDTO perfilRequestDTO) {
+        authorizationService.verificarPropietarioOAdmin(idUsuario);
 
         if (perfilRequestDTO.idUsuario() != null && !perfilRequestDTO.idUsuario().equals(idUsuario)) {
             throw new IllegalArgumentException("El idUsuario de la URL (" + idUsuario
