@@ -19,7 +19,6 @@ INSERT INTO productos (nombre, descripcion, precio, stock, imagen_url, categoria
 
 INSERT INTO usuarios (email, password, rol, enable) VALUES ('admin@ecommerce.com', '12345678', 'ADMIN', true);
 INSERT INTO usuarios (email, password, rol, enable) VALUES ('cliente@ecommerce.com', '12345678', 'CLIENTE', true);
-INSERT INTO usuarios (email, password, rol, enable) VALUES ('robertoleahu@gmail.com', '12345678', 'ADMIN', true);
 
 INSERT INTO perfiles (nombre, apellido, telefono, usuario_id) VALUES ('Carlos', 'Administrador', '+34600111222', 1);
 INSERT INTO perfiles (nombre, apellido, telefono, usuario_id) VALUES ('Ana', 'Gómez', '+34600333444', 2);
