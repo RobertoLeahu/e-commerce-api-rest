@@ -1,4 +1,4 @@
-package com.api.dto.response;
+package com.api.direccion.dto;
 
 public record DireccionResponseDTO(
         Long id,

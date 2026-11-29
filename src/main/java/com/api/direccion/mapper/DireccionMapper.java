@@ -1,15 +1,15 @@
-package com.api.mapper;
+package com.api.direccion.mapper;
 
-import com.api.domain.models.Direccion;
+import com.api.direccion.dto.DireccionRequestDTO;
+import com.api.direccion.dto.DireccionResponseDTO;
+import com.api.direccion.model.Direccion;
 import com.api.domain.models.Usuario;
-import com.api.dto.request.DireccionRequestDTO;
-import com.api.dto.response.DireccionResponseDTO;
 import org.springframework.stereotype.Component;
 
 @Component
 public class DireccionMapper {
 
-    public Direccion toEntity(DireccionRequestDTO direccionRequestDTO, Usuario usuario){
+    public Direccion toEntity(DireccionRequestDTO direccionRequestDTO, Usuario usuario) {
 
         if (direccionRequestDTO == null) {
             return null;
@@ -27,7 +27,7 @@ public class DireccionMapper {
         return direccion;
     }
 
-    public DireccionResponseDTO toResponse(Direccion direccion){
+    public DireccionResponseDTO toResponse(Direccion direccion) {
 
         if (direccion == null) {
             return null;

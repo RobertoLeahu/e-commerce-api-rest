@@ -1,7 +1,7 @@
-package com.api.services;
+package com.api.direccion.service;
 
-import com.api.dto.request.DireccionRequestDTO;
-import com.api.dto.response.DireccionResponseDTO;
+import com.api.direccion.dto.DireccionRequestDTO;
+import com.api.direccion.dto.DireccionResponseDTO;
 
 import java.util.List;
 

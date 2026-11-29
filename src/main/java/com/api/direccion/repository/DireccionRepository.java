@@ -1,6 +1,6 @@
-package com.api.repositories;
+package com.api.direccion.repository;
 
-import com.api.domain.models.Direccion;
+import com.api.direccion.model.Direccion;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

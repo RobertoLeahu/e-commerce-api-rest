@@ -1,5 +1,6 @@
-package com.api.domain.models;
+package com.api.direccion.model;
 
+import com.api.domain.models.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -39,4 +40,3 @@ public class Direccion {
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 }
-

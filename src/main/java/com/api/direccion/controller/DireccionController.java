@@ -1,8 +1,8 @@
-package com.api.controllers;
+package com.api.direccion.controller;
 
-import com.api.dto.request.DireccionRequestDTO;
-import com.api.dto.response.DireccionResponseDTO;
-import com.api.services.DireccionService;
+import com.api.direccion.dto.DireccionRequestDTO;
+import com.api.direccion.dto.DireccionResponseDTO;
+import com.api.direccion.service.DireccionService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

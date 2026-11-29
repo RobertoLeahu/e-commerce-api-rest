@@ -1,7 +1,6 @@
-package com.api.dto.request;
+package com.api.direccion.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record DireccionRequestDTO(
