@@ -1,13 +1,13 @@
 package com.api.services.impl;
 
-import com.api.domain.enums.Rol;
+import com.api.usuario.model.Rol;
 import com.api.perfil.model.Perfil;
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import com.api.dto.request.LoginRequestDTO;
 import com.api.dto.request.RegisterRequestDTO;
 import com.api.dto.response.AuthResponseDTO;
 import com.api.dto.response.RegisterResponseDTO;
-import com.api.repositories.UsuarioRepository;
+import com.api.usuario.repository.UsuarioRepository;
 import com.api.security.SecurityUser;
 import com.api.security.service.JwtService;
 import lombok.RequiredArgsConstructor;

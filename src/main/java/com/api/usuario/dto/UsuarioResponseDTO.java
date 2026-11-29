@@ -1,6 +1,6 @@
-package com.api.dto.response;
+package com.api.usuario.dto;
 
-import com.api.domain.enums.Rol;
+import com.api.usuario.model.Rol;
 
 public record UsuarioResponseDTO(
         Long id,

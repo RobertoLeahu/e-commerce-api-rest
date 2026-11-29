@@ -5,10 +5,10 @@ import com.api.direccion.dto.DireccionResponseDTO;
 import com.api.direccion.mapper.DireccionMapper;
 import com.api.direccion.model.Direccion;
 import com.api.direccion.repository.DireccionRepository;
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import com.api.exceptions.AddressNotFoundException;
 import com.api.exceptions.UserNotFoundException;
-import com.api.repositories.UsuarioRepository;
+import com.api.usuario.repository.UsuarioRepository;
 import com.api.security.service.AuthorizationService;
 import org.springframework.stereotype.Service;
 

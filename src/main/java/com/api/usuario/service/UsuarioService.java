@@ -1,7 +1,7 @@
-package com.api.services;
+package com.api.usuario.service;
 
-import com.api.dto.request.UsuarioRequestDTO;
-import com.api.dto.response.UsuarioResponseDTO;
+import com.api.usuario.dto.UsuarioRequestDTO;
+import com.api.usuario.dto.UsuarioResponseDTO;
 
 import java.util.List;
 

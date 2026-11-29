@@ -1,6 +1,6 @@
 package com.api.perfil.service;
 
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import com.api.exceptions.ProfileAlreadyAssignedException;
 import com.api.exceptions.ProfileNotFoundException;
 import com.api.exceptions.UserNotFoundException;
@@ -9,7 +9,7 @@ import com.api.perfil.dto.PerfilResponseDTO;
 import com.api.perfil.mapper.PerfilMapper;
 import com.api.perfil.model.Perfil;
 import com.api.perfil.repository.PerfilRepository;
-import com.api.repositories.UsuarioRepository;
+import com.api.usuario.repository.UsuarioRepository;
 import com.api.security.service.AuthorizationService;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,6 @@
 package com.api.perfil.mapper;
 
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import com.api.perfil.dto.PerfilRequestDTO;
 import com.api.perfil.dto.PerfilResponseDTO;
 import com.api.perfil.model.Perfil;

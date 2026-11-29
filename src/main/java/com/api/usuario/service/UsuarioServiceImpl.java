@@ -1,14 +1,13 @@
-package com.api.services.impl;
+package com.api.usuario.service;
 
-import com.api.domain.enums.Rol;
-import com.api.domain.models.Usuario;
-import com.api.dto.request.UsuarioRequestDTO;
-import com.api.dto.response.UsuarioResponseDTO;
 import com.api.exceptions.EmailAlreadyExistsException;
 import com.api.exceptions.UserNotFoundException;
-import com.api.mapper.UsuarioMapper;
-import com.api.repositories.UsuarioRepository;
-import com.api.services.UsuarioService;
+import com.api.usuario.dto.UsuarioRequestDTO;
+import com.api.usuario.dto.UsuarioResponseDTO;
+import com.api.usuario.mapper.UsuarioMapper;
+import com.api.usuario.model.Rol;
+import com.api.usuario.model.Usuario;
+import com.api.usuario.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,16 +16,16 @@ import java.util.stream.Collectors;
 @Service
 public class UsuarioServiceImpl implements UsuarioService {
 
-    final private UsuarioRepository usuarioRepository;
-    final private UsuarioMapper usuarioMapper;
+    private final UsuarioRepository usuarioRepository;
+    private final UsuarioMapper usuarioMapper;
 
-    public UsuarioServiceImpl (UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper){
+    public UsuarioServiceImpl(UsuarioRepository usuarioRepository, UsuarioMapper usuarioMapper) {
         this.usuarioRepository = usuarioRepository;
         this.usuarioMapper = usuarioMapper;
     }
 
     @Override
-    public UsuarioResponseDTO crearUsuarioCliente(UsuarioRequestDTO usuarioRequestDTO){
+    public UsuarioResponseDTO crearUsuarioCliente(UsuarioRequestDTO usuarioRequestDTO) {
         if (usuarioRepository.existsByEmail(usuarioRequestDTO.email())) {
             throw new EmailAlreadyExistsException(usuarioRequestDTO.email());
         }
@@ -57,7 +56,6 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     public String borrarUsuario(Long id) {
-
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
 

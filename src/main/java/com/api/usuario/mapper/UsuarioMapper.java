@@ -1,14 +1,14 @@
-package com.api.mapper;
+package com.api.usuario.mapper;
 
-import com.api.domain.models.Usuario;
-import com.api.dto.request.UsuarioRequestDTO;
-import com.api.dto.response.UsuarioResponseDTO;
+import com.api.usuario.dto.UsuarioRequestDTO;
+import com.api.usuario.dto.UsuarioResponseDTO;
+import com.api.usuario.model.Usuario;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UsuarioMapper {
 
-    public UsuarioResponseDTO toResponse(Usuario usuario){
+    public UsuarioResponseDTO toResponse(Usuario usuario) {
         if (usuario == null) {
             return null;
         }
@@ -20,7 +20,7 @@ public class UsuarioMapper {
         );
     }
 
-    public Usuario toEntity(UsuarioRequestDTO usuarioRequestDTO){
+    public Usuario toEntity(UsuarioRequestDTO usuarioRequestDTO) {
         if (usuarioRequestDTO == null) {
             return null;
         }

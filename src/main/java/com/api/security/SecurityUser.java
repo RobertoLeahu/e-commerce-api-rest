@@ -1,6 +1,6 @@
 package com.api.security;
 
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;

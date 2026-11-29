@@ -1,6 +1,6 @@
 package com.api.services.impl;
 
-import com.api.repositories.UsuarioRepository;
+import com.api.usuario.repository.UsuarioRepository;
 import com.api.security.SecurityUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;

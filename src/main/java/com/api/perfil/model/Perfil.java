@@ -1,6 +1,6 @@
 package com.api.perfil.model;
 
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
 

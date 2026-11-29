@@ -1,8 +1,8 @@
-package com.api.controllers;
+package com.api.usuario.controller;
 
-import com.api.dto.request.UsuarioRequestDTO;
-import com.api.dto.response.UsuarioResponseDTO;
-import com.api.services.UsuarioService;
+import com.api.usuario.dto.UsuarioRequestDTO;
+import com.api.usuario.dto.UsuarioResponseDTO;
+import com.api.usuario.service.UsuarioService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,14 +14,14 @@ import java.util.List;
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
 
-    private UsuarioService usuarioService;
+    private final UsuarioService usuarioService;
 
-    public UsuarioController (UsuarioService usuarioService) {
+    public UsuarioController(UsuarioService usuarioService) {
         this.usuarioService = usuarioService;
     }
 
     @PostMapping
-    public ResponseEntity<UsuarioResponseDTO> crearUsuarioCliente(@Valid @RequestBody UsuarioRequestDTO usuarioRequestDTO){
+    public ResponseEntity<UsuarioResponseDTO> crearUsuarioCliente(@Valid @RequestBody UsuarioRequestDTO usuarioRequestDTO) {
         UsuarioResponseDTO usuarioGuardado = usuarioService.crearUsuarioCliente(usuarioRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioGuardado);
     }

@@ -1,6 +1,6 @@
 package com.api.dto.response;
 
-import com.api.domain.enums.Rol;
+import com.api.usuario.model.Rol;
 
 public record AuthResponseDTO(
         String authorizationToken,

@@ -3,7 +3,7 @@ package com.api.direccion.mapper;
 import com.api.direccion.dto.DireccionRequestDTO;
 import com.api.direccion.dto.DireccionResponseDTO;
 import com.api.direccion.model.Direccion;
-import com.api.domain.models.Usuario;
+import com.api.usuario.model.Usuario;
 import org.springframework.stereotype.Component;
 
 @Component

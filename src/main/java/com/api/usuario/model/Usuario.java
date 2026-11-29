@@ -1,7 +1,6 @@
-package com.api.domain.models;
+package com.api.usuario.model;
 
 import com.api.direccion.model.Direccion;
-import com.api.domain.enums.Rol;
 import com.api.perfil.model.Perfil;
 import jakarta.persistence.*;
 import lombok.*;
@@ -16,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "usuarios")
-public class Usuario{
+public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
