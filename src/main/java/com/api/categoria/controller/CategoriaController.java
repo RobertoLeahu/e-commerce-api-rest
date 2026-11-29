@@ -1,8 +1,8 @@
-package com.api.controllers;
+package com.api.categoria.controller;
 
-import com.api.dto.request.CategoriaRequestDTO;
-import com.api.dto.response.CategoriaResponseDTO;
-import com.api.services.CategoriaService;
+import com.api.categoria.dto.CategoriaRequestDTO;
+import com.api.categoria.dto.CategoriaResponseDTO;
+import com.api.categoria.service.CategoriaService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

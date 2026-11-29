@@ -1,6 +1,6 @@
-package com.api.repositories;
+package com.api.categoria.repository;
 
-import com.api.domain.models.Categoria;
+import com.api.categoria.model.Categoria;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

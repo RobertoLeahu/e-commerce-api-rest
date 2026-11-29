@@ -1,12 +1,11 @@
-package com.api.services.impl;
+package com.api.categoria.service;
 
-import com.api.domain.models.Categoria;
-import com.api.dto.request.CategoriaRequestDTO;
-import com.api.dto.response.CategoriaResponseDTO;
+import com.api.categoria.dto.CategoriaRequestDTO;
+import com.api.categoria.dto.CategoriaResponseDTO;
+import com.api.categoria.mapper.CategoriaMapper;
+import com.api.categoria.model.Categoria;
+import com.api.categoria.repository.CategoriaRepository;
 import com.api.exceptions.CategoryNotFoundException;
-import com.api.mapper.CategoriaMapper;
-import com.api.repositories.CategoriaRepository;
-import com.api.services.CategoriaService;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;

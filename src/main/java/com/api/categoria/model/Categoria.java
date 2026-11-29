@@ -1,7 +1,7 @@
-package com.api.domain.models;
+package com.api.categoria.model;
 
+import com.api.producto.model.Producto;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import lombok.*;
 

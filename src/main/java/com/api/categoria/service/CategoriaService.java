@@ -1,7 +1,7 @@
-package com.api.services;
+package com.api.categoria.service;
 
-import com.api.dto.request.CategoriaRequestDTO;
-import com.api.dto.response.CategoriaResponseDTO;
+import com.api.categoria.dto.CategoriaRequestDTO;
+import com.api.categoria.dto.CategoriaResponseDTO;
 
 import java.util.List;
 

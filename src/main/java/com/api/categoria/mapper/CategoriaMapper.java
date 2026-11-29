@@ -1,8 +1,8 @@
-package com.api.mapper;
+package com.api.categoria.mapper;
 
-import com.api.domain.models.Categoria;
-import com.api.dto.request.CategoriaRequestDTO;
-import com.api.dto.response.CategoriaResponseDTO;
+import com.api.categoria.dto.CategoriaRequestDTO;
+import com.api.categoria.dto.CategoriaResponseDTO;
+import com.api.categoria.model.Categoria;
 import org.springframework.stereotype.Component;
 
 @Component

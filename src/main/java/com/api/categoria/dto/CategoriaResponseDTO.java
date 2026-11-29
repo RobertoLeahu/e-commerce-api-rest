@@ -1,8 +1,4 @@
-package com.api.dto.response;
-
-import com.api.domain.models.Producto;
-
-import java.util.List;
+package com.api.categoria.dto;
 
 public record CategoriaResponseDTO(
         Long id,
