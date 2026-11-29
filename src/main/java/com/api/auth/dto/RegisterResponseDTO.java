@@ -1,4 +1,4 @@
-package com.api.dto.response;
+package com.api.auth.dto;
 
 public record RegisterResponseDTO(
         String mensaje,

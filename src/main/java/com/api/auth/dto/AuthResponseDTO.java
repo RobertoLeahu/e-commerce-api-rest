@@ -1,4 +1,4 @@
-package com.api.dto.response;
+package com.api.auth.dto;
 
 import com.api.usuario.model.Rol;
 

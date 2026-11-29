@@ -15,18 +15,19 @@ La documentación interactiva se genera con springdoc OpenAPI: con la aplicació
 
 ## Arquitectura
 
-El código sigue capas de Spring:
+El código sigue una arquitectura **Package-by-Feature** con capas internas por módulo (`controller`, `service`, `repository`, `model`, `dto`, `mapper`):
 
 | Paquete | Responsabilidad |
 |---|---|
-| `controllers` | Endpoints HTTP y códigos de respuesta |
-| `services` | Reglas de negocio, caché y envío de correo |
-| `repositories` | Acceso JPA |
-| `domain` | Entidades y el enum `Rol` |
-| `dto` | Records de entrada y salida |
-| `mapper` | Conversión entre entidad y DTO |
-| `security` | Filtro JWT, `UserDetails` y cadena de seguridad |
-| `exceptions` | Errores de dominio y el manejador global |
+| `auth` | Registro, activación, login y envío de correo |
+| `categoria` | Gestión de categorías del catálogo |
+| `direccion` | Direcciones postales asociadas a usuarios |
+| `perfil` | Perfiles de usuario |
+| `producto` | Gestión de productos y caché del catálogo |
+| `usuario` | Gestión de usuarios y el enum `Rol` |
+| `security` | Filtro JWT, `UserDetailsService`, `AuthorizationService` y cadena de seguridad |
+| `exceptions` | Errores de dominio y el manejador global (`GlobalExceptionHandler`) |
+| `config` | Configuración de OpenAPI y Redis |
 
 ```mermaid
 flowchart LR
@@ -392,15 +393,15 @@ e-commerce-api/
 └── src/main/
     ├── java/com/api/
     │   ├── ECommerceApiApplication.java
+    │   ├── auth/            controller, dto, service (Auth y Email)
+    │   ├── categoria/       controller, dto, mapper, model, repository, service
     │   ├── config/          OpenAPI y Redis
-    │   ├── controllers/     REST, auth en controllers/web
-    │   ├── domain/          entidades y Rol
-    │   ├── dto/             request y response
-    │   ├── exceptions/
-    │   ├── mapper/
-    │   ├── repositories/
-    │   ├── security/        filtro JWT, UserDetails y config
-    │   └── services/
+    │   ├── direccion/       controller, dto, mapper, model, repository, service
+    │   ├── exceptions/      excepciones de dominio y GlobalExceptionHandler
+    │   ├── perfil/          controller, dto, mapper, model, repository, service
+    │   ├── producto/        controller, dto, mapper, model, repository, service
+    │   ├── security/        filtro JWT, UserDetails, AuthorizationService y config
+    │   └── usuario/         controller, dto, mapper, model (Usuario, Rol), repository, service
     └── resources/
         ├── application.properties
         └── data.sql

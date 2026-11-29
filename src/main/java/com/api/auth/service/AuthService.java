@@ -1,15 +1,15 @@
-package com.api.services.impl;
+package com.api.auth.service;
 
-import com.api.usuario.model.Rol;
+import com.api.auth.dto.AuthResponseDTO;
+import com.api.auth.dto.LoginRequestDTO;
+import com.api.auth.dto.RegisterRequestDTO;
+import com.api.auth.dto.RegisterResponseDTO;
 import com.api.perfil.model.Perfil;
-import com.api.usuario.model.Usuario;
-import com.api.dto.request.LoginRequestDTO;
-import com.api.dto.request.RegisterRequestDTO;
-import com.api.dto.response.AuthResponseDTO;
-import com.api.dto.response.RegisterResponseDTO;
-import com.api.usuario.repository.UsuarioRepository;
 import com.api.security.SecurityUser;
 import com.api.security.service.JwtService;
+import com.api.usuario.model.Rol;
+import com.api.usuario.model.Usuario;
+import com.api.usuario.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -23,14 +23,14 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AuthService {
 
-    final private UsuarioRepository usuarioRepository;
-    final private PasswordEncoder passwordEncoder;
-    final private JwtService jwtService;
-    final private EmailService emailService;
-    final private AuthenticationManager authenticationManager;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+    private final EmailService emailService;
+    private final AuthenticationManager authenticationManager;
 
     @Transactional
-    public RegisterResponseDTO register(RegisterRequestDTO request){
+    public RegisterResponseDTO register(RegisterRequestDTO request) {
         // 1. Validar que la request si existe ya en la BDD
         if (usuarioRepository.existsByEmail(request.email())) {
             throw new IllegalArgumentException("El email introducido ya existe");
@@ -68,7 +68,7 @@ public class AuthService {
     }
 
     @Transactional
-    public String activateAccount(String token){
+    public String activateAccount(String token) {
 
         // 1. Validar si el token de confirmación es válido
         if (!jwtService.isVerificationTokenValid(token)) {
@@ -82,7 +82,7 @@ public class AuthService {
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado."));
 
         // 3. Validar si isEnable esta activado o no
-        if (Boolean.TRUE.equals(usuario.getIsEnable())){
+        if (Boolean.TRUE.equals(usuario.getIsEnable())) {
             return "La cuenta ya se encuentra activada previamente.";
         }
 
@@ -93,7 +93,7 @@ public class AuthService {
         return "¡Cuenta activada con éxito! Ya puedes iniciar sesión.";
     }
 
-    public AuthResponseDTO login(LoginRequestDTO request){
+    public AuthResponseDTO login(LoginRequestDTO request) {
         // 1. Autentificar credenciales de la request y valida si la cuenta está activa/bloqueada
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.email(), request.password())
@@ -103,10 +103,10 @@ public class AuthService {
         SecurityUser securityUser = (SecurityUser) authentication.getPrincipal();
 
         // 3. Generar token y retornar DTO (usando el constructor con 'Bearer' por defecto)
-        String accesToken = jwtService.generateAccessToken(securityUser);
+        String accessToken = jwtService.generateAccessToken(securityUser);
 
         return new AuthResponseDTO(
-                accesToken,
+                accessToken,
                 securityUser.getUsername(),
                 securityUser.getUsuario().getRol()
         );

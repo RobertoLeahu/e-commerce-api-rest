@@ -1,10 +1,10 @@
-package com.api.controllers.web;
+package com.api.auth.controller;
 
-import com.api.dto.request.LoginRequestDTO;
-import com.api.dto.request.RegisterRequestDTO;
-import com.api.dto.response.AuthResponseDTO;
-import com.api.dto.response.RegisterResponseDTO;
-import com.api.services.impl.AuthService;
+import com.api.auth.dto.AuthResponseDTO;
+import com.api.auth.dto.LoginRequestDTO;
+import com.api.auth.dto.RegisterRequestDTO;
+import com.api.auth.dto.RegisterResponseDTO;
+import com.api.auth.service.AuthService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -18,22 +18,22 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class AuthController {
 
-    final private AuthService authService;
+    private final AuthService authService;
 
     @PostMapping("/register")
-    public ResponseEntity<RegisterResponseDTO> resgister(@Valid @RequestBody RegisterRequestDTO request){
-        RegisterResponseDTO response =  authService.register(request);
+    public ResponseEntity<RegisterResponseDTO> resgister(@Valid @RequestBody RegisterRequestDTO request) {
+        RegisterResponseDTO response = authService.register(request);
         return ResponseEntity.ok(response);
     }
 
     @GetMapping("/activateAccount")
-    public ResponseEntity<String> activateAccount(@RequestParam("token") String token){
+    public ResponseEntity<String> activateAccount(@RequestParam("token") String token) {
         String response = authService.activateAccount(token);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO request){
+    public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO request) {
         AuthResponseDTO response = authService.login(request);
         return ResponseEntity.ok(response);
     }
