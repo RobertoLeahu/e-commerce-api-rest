@@ -1,4 +1,4 @@
-package com.api.dto.request;
+package com.api.producto.dto;
 
 import jakarta.validation.constraints.*;
 

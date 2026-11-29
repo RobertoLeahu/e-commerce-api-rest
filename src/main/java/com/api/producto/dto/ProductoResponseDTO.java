@@ -1,4 +1,4 @@
-package com.api.dto.response;
+package com.api.producto.dto;
 
 import java.math.BigDecimal;
 

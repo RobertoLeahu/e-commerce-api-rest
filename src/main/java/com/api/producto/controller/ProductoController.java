@@ -1,8 +1,8 @@
-package com.api.controllers;
+package com.api.producto.controller;
 
-import com.api.dto.request.ProductoRequestDTO;
-import com.api.dto.response.ProductoResponseDTO;
-import com.api.services.ProductoService;
+import com.api.producto.dto.ProductoRequestDTO;
+import com.api.producto.dto.ProductoResponseDTO;
+import com.api.producto.service.ProductoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

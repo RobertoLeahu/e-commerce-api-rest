@@ -1,15 +1,14 @@
-package com.api.services.impl;
+package com.api.producto.service;
 
-import com.api.domain.models.Categoria;
-import com.api.domain.models.Producto;
-import com.api.dto.request.ProductoRequestDTO;
-import com.api.dto.response.ProductoResponseDTO;
+import com.api.categoria.model.Categoria;
+import com.api.producto.model.Producto;
+import com.api.producto.dto.ProductoRequestDTO;
+import com.api.producto.dto.ProductoResponseDTO;
 import com.api.exceptions.CategoryNotFoundException;
 import com.api.exceptions.ProductNotFoundException;
-import com.api.mapper.ProductoMapper;
-import com.api.repositories.CategoriaRepository;
-import com.api.repositories.ProductoRepository;
-import com.api.services.ProductoService;
+import com.api.producto.mapper.ProductoMapper;
+import com.api.categoria.repository.CategoriaRepository;
+import com.api.producto.repository.ProductoRepository;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;

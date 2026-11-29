@@ -1,6 +1,6 @@
-package com.api.repositories;
+package com.api.producto.repository;
 
-import com.api.domain.models.Producto;
+import com.api.producto.model.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

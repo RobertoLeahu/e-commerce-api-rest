@@ -1,7 +1,7 @@
-package com.api.services;
+package com.api.producto.service;
 
-import com.api.dto.request.ProductoRequestDTO;
-import com.api.dto.response.ProductoResponseDTO;
+import com.api.producto.dto.ProductoRequestDTO;
+import com.api.producto.dto.ProductoResponseDTO;
 
 import java.util.List;
 
