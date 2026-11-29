@@ -1,8 +1,8 @@
-package com.api.controllers;
+package com.api.perfil.controller;
 
-import com.api.dto.request.PerfilRequestDTO;
-import com.api.dto.response.PerfilResponseDTO;
-import com.api.services.PerfilService;
+import com.api.perfil.dto.PerfilRequestDTO;
+import com.api.perfil.dto.PerfilResponseDTO;
+import com.api.perfil.service.PerfilService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

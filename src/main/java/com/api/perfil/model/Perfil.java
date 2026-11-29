@@ -1,8 +1,8 @@
-package com.api.domain.models;
+package com.api.perfil.model;
 
+import com.api.domain.models.Usuario;
 import jakarta.persistence.*;
 import lombok.*;
-
 
 @Getter
 @Setter

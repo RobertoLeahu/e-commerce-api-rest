@@ -1,7 +1,7 @@
 package com.api.services.impl;
 
 import com.api.domain.enums.Rol;
-import com.api.domain.models.Perfil;
+import com.api.perfil.model.Perfil;
 import com.api.domain.models.Usuario;
 import com.api.dto.request.LoginRequestDTO;
 import com.api.dto.request.RegisterRequestDTO;

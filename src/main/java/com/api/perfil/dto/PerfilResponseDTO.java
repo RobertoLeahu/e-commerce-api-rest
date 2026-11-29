@@ -1,4 +1,4 @@
-package com.api.dto.response;
+package com.api.perfil.dto;
 
 public record PerfilResponseDTO(
         Long id,

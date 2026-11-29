@@ -2,6 +2,7 @@ package com.api.domain.models;
 
 import com.api.direccion.model.Direccion;
 import com.api.domain.enums.Rol;
+import com.api.perfil.model.Perfil;
 import jakarta.persistence.*;
 import lombok.*;
 

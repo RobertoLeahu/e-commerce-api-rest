@@ -1,6 +1,6 @@
-package com.api.repositories;
+package com.api.perfil.repository;
 
-import com.api.domain.models.Perfil;
+import com.api.perfil.model.Perfil;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

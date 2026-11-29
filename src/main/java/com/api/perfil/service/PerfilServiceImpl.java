@@ -1,17 +1,16 @@
-package com.api.services.impl;
+package com.api.perfil.service;
 
-import com.api.domain.models.Perfil;
 import com.api.domain.models.Usuario;
-import com.api.dto.request.PerfilRequestDTO;
-import com.api.dto.response.PerfilResponseDTO;
 import com.api.exceptions.ProfileAlreadyAssignedException;
 import com.api.exceptions.ProfileNotFoundException;
 import com.api.exceptions.UserNotFoundException;
-import com.api.mapper.PerfilMapper;
-import com.api.repositories.PerfilRepository;
+import com.api.perfil.dto.PerfilRequestDTO;
+import com.api.perfil.dto.PerfilResponseDTO;
+import com.api.perfil.mapper.PerfilMapper;
+import com.api.perfil.model.Perfil;
+import com.api.perfil.repository.PerfilRepository;
 import com.api.repositories.UsuarioRepository;
 import com.api.security.service.AuthorizationService;
-import com.api.services.PerfilService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

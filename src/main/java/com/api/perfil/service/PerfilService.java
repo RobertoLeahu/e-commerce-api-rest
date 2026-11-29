@@ -1,7 +1,7 @@
-package com.api.services;
+package com.api.perfil.service;
 
-import com.api.dto.request.PerfilRequestDTO;
-import com.api.dto.response.PerfilResponseDTO;
+import com.api.perfil.dto.PerfilRequestDTO;
+import com.api.perfil.dto.PerfilResponseDTO;
 
 import java.util.List;
 
