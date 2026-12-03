@@ -29,4 +29,20 @@ public class Carrito {
 
     @Column(nullable = false)
     private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    @PreUpdate
+    public void actualizarFecha() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
+
+    public void agregarItem(ItemCarrito item) {
+        items.add(item);
+        item.setCarrito(this);
+    }
+
+    public void eliminarItem(ItemCarrito item) {
+        items.remove(item);
+        item.setCarrito(null);
+    }
 }
