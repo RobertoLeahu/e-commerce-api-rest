@@ -1,6 +1,7 @@
 package com.api.security.service;
 
 import com.api.usuario.model.Rol;
+import com.api.usuario.model.Usuario;
 import com.api.security.SecurityUser;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
@@ -16,6 +17,10 @@ public class AuthorizationService {
             throw new AccessDeniedException("Usuario no autenticado");
         }
         return securityUser;
+    }
+
+    public Usuario getAuthenticatedUsuario() {
+        return getAuthenticatedUser().getUsuario();
     }
 
     public boolean isAdmin() {

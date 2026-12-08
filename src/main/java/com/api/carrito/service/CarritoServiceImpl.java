@@ -109,7 +109,7 @@ public class CarritoServiceImpl implements CarritoService {
     }
 
     private Long obtenerUsuarioIdAutenticado() {
-        return authorizationService.getAuthenticatedUser().getUsuario().getId();
+        return authorizationService.getAuthenticatedUsuario().getId();
     }
 
     private Carrito obtenerOCrearCarrito(Long usuarioId) {

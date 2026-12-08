@@ -1,6 +1,7 @@
 package com.api.producto.service;
 
 import com.api.categoria.model.Categoria;
+import com.api.carrito.repository.CarritoRepository;
 import com.api.producto.model.Producto;
 import com.api.producto.dto.ProductoRequestDTO;
 import com.api.producto.dto.ProductoResponseDTO;
@@ -14,6 +15,7 @@ import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,11 +26,16 @@ public class ProductoServiceImpl implements ProductoService {
     private final ProductoRepository productoRepository;
     private final ProductoMapper productoMapper;
     private final CategoriaRepository categoriaRepository;
+    private final CarritoRepository carritoRepository;
 
-    public ProductoServiceImpl(ProductoRepository productoRepository, ProductoMapper productoMapper, CategoriaRepository categoriaRepository) {
+    public ProductoServiceImpl(ProductoRepository productoRepository,
+                               ProductoMapper productoMapper,
+                               CategoriaRepository categoriaRepository,
+                               CarritoRepository carritoRepository) {
         this.productoRepository = productoRepository;
         this.productoMapper = productoMapper;
         this.categoriaRepository = categoriaRepository;
+        this.carritoRepository = carritoRepository;
     }
 
     @Caching(
@@ -93,12 +100,14 @@ public class ProductoServiceImpl implements ProductoService {
             @CacheEvict(value = "productos", key = "#id"),
             @CacheEvict(value = "listaProductos", allEntries = true)
     })
+    @Transactional
     @Override
     public String borrarProducto(Long id) {
         if (!productoRepository.existsById(id)) {
             throw new ProductNotFoundException(id);
         }
 
+        carritoRepository.deleteItemsByProductoId(id);
         productoRepository.deleteById(id);
         return "Producto con id " + id + " borrado correctamente";
     }

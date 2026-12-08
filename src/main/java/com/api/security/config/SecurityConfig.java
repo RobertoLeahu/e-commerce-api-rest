@@ -65,7 +65,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/usuarios/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/perfiles").hasRole("ADMIN")
 
-                        // 5. Resto de peticiones (perfiles propios, direcciones propias): cualquier autenticado
+                        // 5. Carrito de compras: solo usuarios autenticados (CLIENTE o ADMIN)
+                        .requestMatchers("/api/carrito/**").hasAnyRole("CLIENTE", "ADMIN")
+
+                        // 6. Resto de peticiones (perfiles propios, direcciones propias): cualquier autenticado
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(exceptions -> exceptions
