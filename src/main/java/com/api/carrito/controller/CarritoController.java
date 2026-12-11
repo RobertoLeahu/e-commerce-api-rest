@@ -15,32 +15,32 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class CarritoController {
 
-    private final CarritoService carritoService;
+        private final CarritoService carritoService;
 
-    @GetMapping
-    public ResponseEntity<CarritoResponseDTO> obtenerCarrito() {
-        return ResponseEntity.ok(carritoService.obtenerCarrito());
-    }
+        @GetMapping
+        public ResponseEntity<CarritoResponseDTO> obtenerCarrito() {
+                return ResponseEntity.ok(carritoService.obtenerCarrito());
+        }
 
-    @PostMapping("/items")
-    public ResponseEntity<CarritoResponseDTO> agregarProducto(@Valid @RequestBody AgregarItemRequestDTO request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(carritoService.agregarProducto(request));
-    }
+        @PostMapping("/items")
+        public ResponseEntity<CarritoResponseDTO> agregarProducto(@Valid @RequestBody AgregarItemRequestDTO request) {
+                return ResponseEntity.status(HttpStatus.CREATED).body(carritoService.agregarProducto(request));
+        }
 
-    @PutMapping("/items/{productoId}")
-    public ResponseEntity<CarritoResponseDTO> actualizarCantidad(
-            @PathVariable Long productoId,
-            @Valid @RequestBody ActualizarItemRequestDTO request) {
-        return ResponseEntity.ok(carritoService.actualizarCantidad(productoId, request));
-    }
+        @PutMapping("/items/{productoId}")
+        public ResponseEntity<CarritoResponseDTO> actualizarCantidad(
+                        @PathVariable Long productoId,
+                        @Valid @RequestBody ActualizarItemRequestDTO request) {
+                return ResponseEntity.ok(carritoService.actualizarCantidad(productoId, request));
+        }
 
-    @DeleteMapping("/items/{productoId}")
-    public ResponseEntity<CarritoResponseDTO> eliminarProducto(@PathVariable Long productoId) {
-        return ResponseEntity.ok(carritoService.eliminarProducto(productoId));
-    }
+        @DeleteMapping("/items/{productoId}")
+        public ResponseEntity<CarritoResponseDTO> eliminarProducto(@PathVariable Long productoId) {
+                return ResponseEntity.ok(carritoService.eliminarProducto(productoId));
+        }
 
-    @DeleteMapping
-    public ResponseEntity<String> vaciarCarrito() {
-        return ResponseEntity.ok(carritoService.vaciarCarrito());
-    }
+        @DeleteMapping
+        public ResponseEntity<String> vaciarCarrito() {
+                return ResponseEntity.ok(carritoService.vaciarCarrito());
+        }
 }
